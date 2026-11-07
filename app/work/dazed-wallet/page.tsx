@@ -10,7 +10,7 @@ export default function DazedWalletPage() {
       <section className="section pageHero">
         <div className="container">
           <div className="eyebrow">Case study</div>
-          <h1 className="heading-lg">Dazed Wallet</h1>
+          <h1 className="heading-lg" data-split>Dazed Wallet</h1>
           <p className="lead">
           A custom wallet interface I designed to show how the Dazed ecosystem works in a real product—combining balances, NFTs, and on-chain interactions in one place.
           </p>
@@ -19,7 +19,7 @@ export default function DazedWalletPage() {
 
       <section className="section">
         <div className="container splitGrid">
-          <div className="panel panelPad">
+          <div className="panel panelPad" data-reveal>
             <div className="eyebrow">Concept goal</div>
             <h2 className="heading-lg">Bring balances, ownership, and real-world utility into one wallet experience.</h2>
             <p className="copy">
@@ -35,7 +35,7 @@ Instead of splitting these interactions across multiple tools, the wallet brings
             </div>
           </div>
 
-          <div className="panel panelPad">
+          <div className="panel panelPad" data-reveal>
             <WalletVisual />
           </div>
         </div>
@@ -43,7 +43,7 @@ Instead of splitting these interactions across multiple tools, the wallet brings
 
       <section className="section">
         <div className="container caseGrid">
-          <div className="panel casePanel">
+          <div className="panel casePanel" data-reveal>
             <h3>Design decisions</h3>
             <ul>
               <li>The balance is the primary anchor, giving users immediate context around value and activity.</li>
@@ -52,7 +52,7 @@ Instead of splitting these interactions across multiple tools, the wallet brings
               <li>The visual system balances a premium aesthetic with clarity, ensuring accessibility for both technical and non-technical users.</li>
             </ul>
           </div>
-          <div className="panel casePanel">
+          <div className="panel casePanel" data-reveal>
             <h3>What this shows</h3>
             <p>
               I can take a Web3 ecosystem and translate it into a clear, usable product experience. This work focuses on turning complex blockchain interactions into interfaces that feel intuitive, connected, and ready for real-world use.
@@ -67,11 +67,12 @@ Instead of splitting these interactions across multiple tools, the wallet brings
             <div className="eyebrow">NFT utility inside the wallet</div>
             <h2 className="heading-lg">NFT ownership is integrated into the core product experience, allowing users to interact with their assets naturally instead of treating them as isolated collectibles.</h2>
           </div>
-          <div className="marketGrid">
+          <div className="marketGrid" data-reveal-stagger>
             {[1,2,3].map((n) => (
-              <div className="panel marketItem" key={n}>
+              <div className="panel marketItem" key={n} data-tilt="9">
+                <span className="tiltGlare" aria-hidden="true" />
                 <div className="marketImage">
-                  <Image src={`/images/ganja-gang/${n}.png`} alt={`Ganja Gang ${n}`} width={500} height={500} />
+                  <Image src={`/images/ganja-gang/${n}.webp`} alt={`Ganja Gang ${n}`} width={500} height={500} />
                 </div>
                 <div className="marketBody">
                   <h4>Ganja Gang #{1000 + n}</h4>

@@ -7,6 +7,7 @@ import ZkSection from "../components/ZkSection";
 import Contact from "../components/Contact";
 import PopSection from "../components/PopSection"
 import PalSection from "../components/PalSection";
+import ColonySection from "../components/ColonySection";
 
 export default function HomePage() {
   return (
@@ -14,6 +15,7 @@ export default function HomePage() {
       <Nav />
       <Hero />
       <FeatureCards />
+      <ColonySection />
       <MarketplaceSection />
       <PopSection />
       <PalSection />

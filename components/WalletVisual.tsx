@@ -1,7 +1,8 @@
 export default function WalletVisual() {
   return (
-    <div className="walletCard">
-      <div className="walletTop">
+    <div className="walletCard" data-tilt="7">
+      <span className="tiltGlare" aria-hidden="true" />
+      <div className="walletTop" style={{ "--z": "18px" } as React.CSSProperties}>
         <div className="walletBrand">
           <div className="walletLogo" />
           <div>
@@ -11,19 +12,19 @@ export default function WalletVisual() {
         <div className="statusPill">Connected</div>
       </div>
 
-      <div className="balanceBlock">
+      <div className="balanceBlock" style={{ "--z": "46px" } as React.CSSProperties}>
         <span>Total balance</span>
-        <strong>4,206.90 DZD</strong>
+        <strong data-count="4,206.90" data-suffix=" DZD">4,206.90 DZD</strong>
         <p>+12.4% · rewards from PoP-verified purchases</p>
       </div>
 
-      <div className="quickActions">
+      <div className="quickActions" style={{ "--z": "32px" } as React.CSSProperties}>
         <div className="actionBtn">Send</div>
         <div className="actionBtn">Receive</div>
         <div className="actionBtn">Check in</div>
       </div>
 
-      <div className="walletRows">
+      <div className="walletRows" style={{ "--z": "16px" } as React.CSSProperties}>
         <div className="assetRow">
           <div>
             <strong>$DZD</strong>

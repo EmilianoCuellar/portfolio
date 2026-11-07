@@ -8,7 +8,7 @@ export default function AboutPage() {
       <section className="section pageHero">
         <div className="container">
           <div className="eyebrow">About</div>
-          <h1 className="heading-lg">I build Web3 products that connect real-world systems to blockchain infrastructure.</h1>
+          <h1 className="heading-lg" data-split>I build Web3 products that connect real-world systems to blockchain infrastructure.</h1>
           <p className="lead">
             I’m a blockchain engineer focused on building real-world Web3 products.
 
@@ -21,7 +21,7 @@ My work combines smart contract development, product design, and user experience
 
       <section className="section">
         <div className="container caseGrid">
-          <div className="panel casePanel">
+          <div className="panel casePanel" data-reveal>
             <h3>How I think</h3>
             <p>
               I believe Web3 needs stronger product thinking.
@@ -31,7 +31,7 @@ Too many projects focus on hype, tokens, or surface-level UI. I focus on buildin
 My goal is to bridge the gap between blockchain infrastructure and real-world adoption through better product design and execution.
             </p>
           </div>
-          <div className="panel casePanel">
+          <div className="panel casePanel" data-reveal>
             <h3>Why the NFTs matter here</h3>
             <p>
              After building and launching Ganja Gang, I ran into a reality most Web3 projects avoid:
@@ -43,7 +43,7 @@ There was no real usage, no clear reason for people to interact with it beyond m
 That forced me to step back and rethink everything — not as an NFT project, but as a system.
             </p>
           </div>
-          <div className="panel casePanel">
+          <div className="panel casePanel" data-reveal>
             <h3>Problem Framing</h3>
             <p>
               I started asking better questions:
@@ -55,7 +55,7 @@ What would a blockchain product look like if it had to function inside a real bu
 That’s where the direction shifted.
             </p>
           </div>
-          <div className="panel casePanel">
+          <div className="panel casePanel" data-reveal>
             <h3>Product Mindset</h3>
             <p>
              This portfolio isn’t just a collection of screens.

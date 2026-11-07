@@ -1,27 +1,4 @@
-import React from "react";
-
-const flowSteps = [
-  {
-    title: "Product Created",
-    desc: "Inventory enters the system with product details and source data."
-  },
-  {
-    title: "Metrc ID Assigned",
-    desc: "Each item is tied to a unique package identifier for compliance."
-  },
-  {
-    title: "PoP Verified On-Chain",
-    desc: "The product record is validated and anchored to the blockchain."
-  },
-  {
-    title: "Inventory Updated",
-    desc: "Stock movement, location, and status changes are tracked in real time."
-  },
-  {
-    title: "Sale or Transfer Logged",
-    desc: "Final transactions are recorded to preserve traceability and reduce discrepancies."
-  }
-];
+import PopCube from "./motion/PopCube";
 
 const inventoryCards = [
   {
@@ -49,11 +26,11 @@ const inventoryCards = [
 
 export default function PopSection() {
   return (
-    <section className="section">
+    <section className="section popSection">
       <div className="container splitGrid">
-        <div className="panel panelPad">
+        <div className="panel panelPad" data-reveal>
           <div className="eyebrow">Proof of Product</div>
-          <h2 className="heading-lg">
+          <h2 className="heading-lg" data-split>
             A blockchain-backed inventory system built for real product movement.
           </h2>
           <p className="copy">
@@ -76,32 +53,21 @@ export default function PopSection() {
           </div>
         </div>
 
-        <div className="panel panelPad">
+        <div className="panel panelPad popPanel">
           <div className="previewHead" style={{ marginBottom: 16 }}>
-            <span className="previewLabel">PoP system flow</span>
+            <span className="previewLabel">PoP system flow · scroll to verify</span>
             <div className="windowDots">
               <span />
               <span />
               <span />
             </div>
           </div>
-
-          <div className="popFlow">
-            {flowSteps.map((step, index) => (
-              <div className="popStep" key={step.title}>
-                <div className="popStepIndex">0{index + 1}</div>
-                <div className="popStepBody">
-                  <strong>{step.title}</strong>
-                  <span>{step.desc}</span>
-                </div>
-              </div>
-            ))}
-          </div>
+          <PopCube />
         </div>
       </div>
 
       <div className="container" style={{ marginTop: 18 }}>
-        <div className="panel panelPad">
+        <div className="panel panelPad" data-reveal>
           <div className="previewHead" style={{ marginBottom: 18 }}>
             <span className="previewLabel">Inventory state preview</span>
             <div className="windowDots">
@@ -111,7 +77,7 @@ export default function PopSection() {
             </div>
           </div>
 
-          <div className="popInventoryGrid">
+          <div className="popInventoryGrid" data-reveal-stagger>
             {inventoryCards.map((item) => (
               <div className="popInventoryCard" key={item.id}>
                 <div className="popInventoryTop">

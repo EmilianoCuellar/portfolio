@@ -2,9 +2,9 @@ export default function ZkSection() {
   return (
     <section className="section">
       <div className="container splitGrid">
-        <div className="panel zkCard">
+        <div className="panel zkCard" data-reveal>
           <div className="eyebrow">zk-ID verification</div>
-          <h2 className="heading-lg">Privacy-first product communication instead of technical overload.</h2>
+          <h2 className="heading-lg" data-split>Privacy-first product communication instead of technical overload.</h2>
           <p className="copy">
             The point of this concept is not to show cryptography diagrams. It is to demonstrate that I can translate an advanced system
             into an interface that communicates trust, eligibility, and low-friction next steps.
@@ -30,13 +30,13 @@ export default function ZkSection() {
           </div>
         </div>
 
-        <div className="panel zkCard">
+        <div className="panel zkCard" data-reveal>
           <div className="previewHead" style={{ marginBottom: 16 }}>
             <span className="previewLabel">Verification surface</span>
             <div className="windowDots"><span/><span/><span/></div>
           </div>
           <div className="scanSurface">
-            <div className="scanFrame" />
+            <div className="scanFrame"><span className="scanSweep" /></div>
           </div>
           <div className="zkGrid">
             <div className="zkInfo">

@@ -12,9 +12,9 @@ export default function MarketplaceSection() {
   return (
     <section className="section">
       <div className="container splitGrid">
-        <div className="panel panelPad">
+        <div className="panel panelPad" data-reveal>
           <div className="eyebrow">Proof of Product (PoP) System</div>
-          <h2 className="heading-lg">A blockchain system built to track real-world inventory on-chain.</h2>
+          <h2 className="heading-lg" data-split>A blockchain system built to track real-world inventory on-chain.</h2>
           <p className="copy">
             Proof of Product (PoP) is a custom consensus layer designed to connect physical cannabis inventory with on-chain verification.
 
@@ -30,7 +30,7 @@ This system turns blockchain from speculation into infrastructure—where produc
           </div>
         </div>
 
-        <div className="panel marketWrap">
+        <div className="panel marketWrap" data-reveal>
           <div className="filterBar">
             <div className="filters">
               <span className="filterChip">Trending</span>
@@ -41,11 +41,12 @@ This system turns blockchain from speculation into infrastructure—where produc
             <span className="filterChip">Collection: Ganja Gang</span>
           </div>
 
-          <div className="marketGrid">
+          <div className="marketGrid" data-reveal-stagger>
             {items.map((item) => (
-              <div className="panel marketItem" key={item.id}>
+              <div className="panel marketItem" key={item.id} data-tilt="9">
+                <span className="tiltGlare" aria-hidden="true" />
                 <div className="marketImage">
-                  <Image src={`/images/ganja-gang/${item.id}.png`} alt={`Ganja Gang #${item.id}`} width={500} height={500} />
+                  <Image src={`/images/ganja-gang/${item.id}.webp`} alt={`Ganja Gang #${item.id}`} width={500} height={500} />
                 </div>
                 <div className="marketBody">
                   <h4>Ganja Gang #{1000 + item.id}</h4>

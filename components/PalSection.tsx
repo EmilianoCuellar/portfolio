@@ -61,9 +61,9 @@ export default function PalMarketplacePanel() {
   return (
     <section className="section">
       <div className="container splitGrid">
-        <div className="panel panelPad">
+        <div className="panel panelPad" data-reveal>
           <div className="eyebrow">PAL metadata preview</div>
-          <h2 className="heading-lg">Product metadata built on NFT logic.</h2>
+          <h2 className="heading-lg" data-split>Product metadata built on NFT logic.</h2>
           <p className="copy">
             This PAL example shows how a digital asset can evolve beyond collectibility
             and become part of a real product system. Here, a Ganja Gang Pre-Roll is
@@ -82,7 +82,7 @@ export default function PalMarketplacePanel() {
           </div>
         </div>
 
-        <div className="panel panelPad">
+        <div className="panel panelPad" data-reveal>
           <div className="marketDetailShell">
             <div className="marketDetailTop">
               <div>
@@ -98,9 +98,10 @@ export default function PalMarketplacePanel() {
 
             <div className="marketDetailGrid">
               <div className="marketAssetPanel">
-                <div className="marketAssetImageWrap">
+                <div className="marketAssetImageWrap" data-tilt="6">
+                  <span className="tiltGlare" aria-hidden="true" />
                   <Image
-                    src="/images/ganja-gang/2.png"
+                    src="/images/ganja-gang/2.webp"
                     alt="Ganja Gang Pre-Roll PAL"
                     width={800}
                     height={800}

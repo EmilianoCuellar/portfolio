@@ -14,6 +14,7 @@ export default function Nav() {
         <div className="navLinks">
           <Link href="/about">About</Link>
           <Link href="/work">Work</Link>
+          <Link href="/work/colony">ColonyOS</Link>
           <Link href="/#contact">Contact</Link>
         </div>
       </div>
