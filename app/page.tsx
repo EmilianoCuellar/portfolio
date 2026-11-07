@@ -1,25 +1,23 @@
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import Hero from "../components/Hero";
-import FeatureCards from "../components/FeatureCards";
-import MarketplaceSection from "../components/MarketplaceSection";
-import ZkSection from "../components/ZkSection";
-import Contact from "../components/Contact";
-import PopSection from "../components/PopSection"
-import PalSection from "../components/PalSection";
+import WorkShowcase from "../components/showcase/WorkShowcase";
 import ColonySection from "../components/ColonySection";
+import PopSection from "../components/PopSection";
+import CollectionSection from "../components/CollectionSection";
+import ZkHome from "../components/ZkHome";
+import Contact from "../components/Contact";
 
 export default function HomePage() {
   return (
     <>
       <Nav />
       <Hero />
-      <FeatureCards />
+      <div id="work"><WorkShowcase /></div>
       <ColonySection />
-      <MarketplaceSection />
-      <PopSection />
-      <PalSection />
-      <ZkSection />
+      <PopSection compact />
+      <CollectionSection />
+      <ZkHome />
       <Contact />
       <Footer />
     </>

@@ -1,6 +1,5 @@
 import Nav from "../../../components/Nav";
 import Footer from "../../../components/Footer";
-import ZkSection from "../../../components/ZkSection";
 import ZkAnimation from "../../../components/ZkAnimation";
 
 export default function ZkIdPage() {

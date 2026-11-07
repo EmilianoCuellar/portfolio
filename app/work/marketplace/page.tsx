@@ -1,6 +1,8 @@
 import Nav from "../../../components/Nav";
 import Footer from "../../../components/Footer";
 import MarketplaceSection from "../../../components/MarketplaceSection";
+import PopSection from "../../../components/PopSection";
+import PalSection from "../../../components/PalSection";
 
 export default function MarketplacePage() {
   return (
@@ -15,6 +17,8 @@ export default function MarketplacePage() {
           </p>
         </div>
       </section>
+      <PopSection />
+      <PalSection />
       <MarketplaceSection />
       
       <Footer />

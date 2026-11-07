@@ -1,6 +1,10 @@
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
-import FeatureCards from "../../components/FeatureCards";
+import WorkShowcase from "../../components/showcase/WorkShowcase";
+import CollectionSection from "../../components/CollectionSection";
+import Contact from "../../components/Contact";
+
+export const metadata = { title: "Work | Emiliano Cuellar" };
 
 export default function WorkPage() {
   return (
@@ -9,14 +13,16 @@ export default function WorkPage() {
       <section className="section pageHero">
         <div className="container">
           <div className="eyebrow">Work</div>
-          <h1 className="heading-lg" data-split>Four focused case studies that show how I approach real Web3 product design.</h1>
-          <p className="lead">
-            Each case study emphasizes product realism: live inventory in a real store, ownership and action flows in a wallet,
-            trust and presentation in a marketplace, and calm communication in verification.
+          <h1 className="heading-lg" data-split>Four case studies in real-world Web3 product design.</h1>
+          <p className="lead" data-reveal>
+            Live inventory in a real store, verified products on-chain, a wallet built for using rather
+            than holding, and private age checks at the counter.
           </p>
         </div>
       </section>
-      <FeatureCards />
+      <WorkShowcase />
+      <CollectionSection />
+      <Contact />
       <Footer />
     </>
   );

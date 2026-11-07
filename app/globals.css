@@ -1567,11 +1567,6 @@ img { display: block; }
   content: ""; position: absolute; inset: auto 0 0 0; height: 30%;
   background: linear-gradient(180deg, transparent, #050812);
 }
-/* Let the network read through the hero's left panel (text stays high-contrast) */
-.heroLeft {
-  background: linear-gradient(115deg, rgba(10, 16, 30, 0.86) 0%, rgba(10, 16, 30, 0.62) 55%, rgba(10, 16, 30, 0.28) 100%);
-}
-
 /* ---------- 3D tilt (driven by GSAP) ---------- */
 [data-tilt] { position: relative; transform-style: preserve-3d; will-change: transform; }
 [data-tilt].cardHover:hover, [data-tilt]:hover { transform: none; } /* GSAP owns transform */
@@ -1830,4 +1825,227 @@ img { display: block; }
   .flipInner, .popStep, .popStep .popStepBody span, .colLimitFill, .tiltGlare { transition: none !important; }
   .popStep .popStepBody span { max-height: none; opacity: 1; margin-top: 4px; }
   .popStep { opacity: 1; }
+}
+
+/* ==========================================================================
+   Pass 3: more air, more visuals, more interaction
+   ========================================================================== */
+.sectionAir { padding: clamp(96px, 12vw, 168px) 0; }
+.eyebrowGreen { color: var(--green); }
+.eyebrowGreen::before { background: rgba(74, 222, 128, 0.6); }
+.splitHead { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px 64px; align-items: end; margin-bottom: 44px; }
+.splitHead .heading-lg { margin-bottom: 0; }
+.splitHead .copy { margin: 0 0 14px; max-width: 52ch; }
+.showLink {
+  display: inline-flex; align-items: center; gap: 8px; font-weight: 800; color: var(--text);
+  border-bottom: 1px solid rgba(125, 211, 252, 0.4); padding-bottom: 3px; transition: gap .25s ease, border-color .25s ease;
+}
+.showLink:hover { gap: 14px; border-color: var(--cyan); }
+
+/* ---------- Hero: headline straight on the 3D scene ---------- */
+.heroSection { min-height: min(100svh, 980px); display: grid; align-items: center; padding: 40px 0 96px; }
+.heroSection::before { /* keep the headline side calm so text stays crisp over the network */
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(5, 8, 18, 0.92) 0%, rgba(5, 8, 18, 0.55) 42%, transparent 70%);
+}
+.heroGrid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+.heroCopy { max-width: 720px; }
+.heroCopy .heading-xl { font-size: clamp(46px, 6.6vw, 92px); text-shadow: 0 2px 30px rgba(5, 8, 18, 0.6); }
+.heroCopy .lead { max-width: 560px; }
+.heroWallet { max-width: 470px; justify-self: end; width: 100%; }
+.scrollCue {
+  position: absolute; left: 50%; bottom: 28px; z-index: 2; width: 26px; height: 42px; margin-left: -13px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35); border-radius: 14px;
+}
+.scrollCue span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--cyan); }
+@media (prefers-reduced-motion: no-preference) {
+  .scrollCue span { animation: cue 1.8s cubic-bezier(.65,0,.35,1) infinite; }
+}
+@keyframes cue { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(16px); opacity: 0; } }
+
+/* ---------- Work showcase (horizontal) ---------- */
+.showcase { padding: clamp(80px, 10vw, 128px) 0 40px; overflow: hidden; }
+.showcase.isPinned { height: 100vh; padding: 92px 0 24px; display: flex; flex-direction: column; justify-content: center; }
+.showHead { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 32px; }
+.showHead .heading-lg { margin-bottom: 0; }
+.showMeta { display: grid; gap: 10px; justify-items: end; min-width: 180px; }
+.showCount { color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .1em; }
+.showCount b { color: var(--text); font-size: 22px; }
+.showBar { display: block; width: 180px; height: 2px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
+.showBar span { display: block; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--pink)); transform: scaleX(0); transform-origin: left; }
+.showTrack { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; outline: none; }
+.showTrack::-webkit-scrollbar { display: none; }
+.isPinned .showTrack { overflow: hidden; }
+.showRail {
+  display: flex; gap: 28px; width: max-content;
+  padding-inline: max(16px, calc((100vw - var(--max)) / 2));
+}
+.showSlide {
+  --accent: 53, 212, 255;
+  scroll-snap-align: center; flex: none;
+  width: min(1060px, 86vw); height: clamp(440px, 62vh, 600px);
+  display: grid; grid-template-columns: 1.3fr 0.7fr; border-radius: 32px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: linear-gradient(180deg, rgba(13, 21, 39, 0.9), rgba(8, 12, 24, 0.95));
+  transition: border-color .5s ease;
+}
+.showSlide.accent-green { --accent: 74, 222, 128; }
+.showSlide.accent-pink { --accent: 244, 114, 182; }
+.showSlide.isActive { border-color: rgba(var(--accent), 0.35); }
+.showVisual {
+  position: relative; display: grid; place-items: center; overflow: hidden;
+  background:
+    radial-gradient(60% 70% at 50% 55%, rgba(var(--accent), 0.16), transparent 70%),
+    radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px) 0 0 / 22px 22px;
+}
+.showText { padding: clamp(24px, 3vw, 44px); display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; border-left: 1px solid rgba(255,255,255,0.06); }
+.showIndex { font-size: 72px; font-weight: 900; line-height: 1; letter-spacing: -0.05em; color: rgba(var(--accent), 0.35); margin-bottom: auto; }
+.showKind { color: rgb(var(--accent)); font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.showText h3 { margin: 0; font-size: clamp(32px, 3.4vw, 46px); letter-spacing: -0.045em; line-height: 1; }
+.showText p { margin: 0 0 10px; color: var(--muted); line-height: 1.65; }
+
+/* Showcase visuals */
+.vizIso { transform: scale(1.35); }
+.vizIso .isoStack { margin: 40px auto 0; }
+.vizChipUp, .vizChipOut { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .vizChipUp { animation: chipUp 3.2s cubic-bezier(.45,0,.2,1) infinite; }
+  .vizChipOut { animation: chipOut 3.2s cubic-bezier(.5,0,.75,0) infinite 1.4s; }
+  .vizChipOut.vizDelay { animation-delay: 1.65s; }
+}
+@keyframes chipUp {
+  0% { opacity: 0; transform: translateZ(76px) scale(.6); }
+  12% { opacity: 1; transform: translateZ(80px) scale(1); }
+  55% { opacity: 1; transform: translateZ(196px); }
+  80% { opacity: 1; transform: translateZ(142px); }
+  100% { opacity: 0; transform: translateZ(142px); }
+}
+@keyframes chipOut {
+  0% { opacity: 0; transform: translateZ(142px) scale(.6); }
+  15% { opacity: 1; transform: translateZ(146px) scale(1); }
+  100% { opacity: 0; transform: translate3d(170px, -50px, 220px); }
+}
+.vizCube .popCube { --s: 180px; }
+.vizCube { position: relative; display: grid; place-items: center; width: 100%; height: 100%; perspective: 1000px; }
+.vizCube .popShadow { bottom: 18%; width: 220px; }
+@media (prefers-reduced-motion: no-preference) {
+  .vizCubeSpin { animation: cubeSpin 14s cubic-bezier(.7,0,.3,1) infinite; }
+}
+@keyframes cubeSpin {
+  0%, 18% { transform: rotateY(0deg); }
+  25%, 43% { transform: rotateY(-90deg); }
+  50%, 68% { transform: rotateY(-180deg); }
+  75%, 93% { transform: rotateY(-270deg); }
+  100% { transform: rotateY(-360deg); }
+}
+.vizWallet { width: min(420px, 80%); }
+.vizWallet .walletCard { min-height: 0; }
+.vizPhone {
+  width: 230px; aspect-ratio: 9 / 18; border-radius: 34px; padding: 10px;
+  background: linear-gradient(160deg, #1b2438, #0a0f1c); border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 40px 80px -30px rgba(0,0,0,0.8), 0 0 0 6px rgba(255,255,255,0.02);
+  transform: rotateY(-14deg) rotateX(6deg); transform-style: preserve-3d;
+}
+.showVisual:has(.vizPhone) { perspective: 1000px; }
+.vizPhoneScreen { height: 100%; border-radius: 26px; background: linear-gradient(180deg, #090c14, #101626); padding: 18px 14px; display: flex; flex-direction: column; }
+.vizPhoneLabel { font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; text-align: center; }
+.vizPhoneStage { position: relative; flex: 1; }
+.vizState { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; text-align: center; opacity: 0; }
+.vizState b { font-size: 15px; }
+.vizState .zkScanFrame { width: 150px; }
+.vizState .zkProofNode { min-width: 0; padding: 10px 12px; }
+.vizOk { opacity: 1; } /* static state when motion is reduced */
+@media (prefers-reduced-motion: no-preference) {
+  .vizOk { opacity: 0; }
+  .vizScan { animation: phase 7.5s infinite 0s; }
+  .vizProof { animation: phase 7.5s infinite 2.5s; }
+  .vizOk { animation: phase 7.5s infinite 5s; }
+}
+@keyframes phase { 0% { opacity: 0; transform: translateY(8px); } 6%, 30% { opacity: 1; transform: none; } 36%, 100% { opacity: 0; transform: translateY(-8px); } }
+
+/* ---------- Ganja Gang 3D carousel ---------- */
+.nftWrap { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 40px; align-items: center; }
+.nftStage {
+  position: relative; height: 480px; perspective: 1400px; perspective-origin: 50% 40%;
+  cursor: grab; touch-action: pan-y; user-select: none; outline: none; border-radius: 32px;
+}
+.nftStage:active { cursor: grabbing; }
+.nftStage:focus-visible { box-shadow: 0 0 0 2px rgba(53, 212, 255, 0.6); }
+.nftRing { --r: 320px; position: absolute; left: 50%; top: 46%; width: 0; height: 0; transform-style: preserve-3d; }
+.nftCard {
+  --face: 1;
+  position: absolute; width: 240px; height: 240px; left: -120px; top: -120px; border-radius: 26px; overflow: hidden;
+  border: 1px solid rgba(255,255,255, calc(0.06 + var(--face) * 0.14));
+  filter: brightness(calc(0.28 + var(--face) * 0.72)) saturate(calc(0.5 + var(--face) * 0.5));
+  box-shadow: 0 30px 60px -25px rgba(0,0,0,0.9);
+}
+.nftCard img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.nftCard.isCurrent { border-color: rgba(255,255,255,0.35); }
+.nftCardTag {
+  position: absolute; left: 12px; bottom: 12px; font-size: 12px; font-weight: 800; letter-spacing: .06em;
+  padding: 6px 10px; border-radius: 999px; background: rgba(7, 12, 22, 0.72); border: 1px solid rgba(255,255,255,0.12);
+}
+.nftFloor {
+  position: absolute; left: 50%; bottom: 36px; width: 560px; max-width: 90%; height: 80px; transform: translateX(-50%);
+  border-radius: 50%; background: radial-gradient(closest-side, var(--glow), transparent); opacity: 0.35; filter: blur(14px);
+  transition: background .6s ease;
+}
+.nftTitle { font-size: clamp(30px, 3vw, 40px); letter-spacing: -0.04em; margin: 12px 0 18px; }
+.nftTraits { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.nftTraits span { padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
+.nftTraits small { display: block; color: var(--muted); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+.nftTraits b { font-size: 15px; }
+.nftBadges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.nftControls { display: flex; align-items: center; gap: 14px; }
+.nftArrow {
+  width: 48px; height: 48px; border-radius: 50%; cursor: pointer; color: white; font-size: 18px;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14); transition: background .2s, transform .2s;
+}
+.nftArrow:hover { background: rgba(255,255,255,0.1); transform: scale(1.06); }
+.nftDots { display: flex; gap: 8px; }
+.nftDots button { width: 8px; height: 8px; padding: 0; border-radius: 999px; border: 0; cursor: pointer; background: rgba(255,255,255,0.22); transition: width .3s ease, background .3s ease; }
+.nftDots button.isOn { width: 26px; background: var(--cyan); }
+.nftHint { font-size: 13px; margin-top: 14px; }
+
+/* ---------- zk-ID on home ---------- */
+.zkHomeGrid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 64px; align-items: center; }
+.zkCompact { padding: 18px; }
+.zkCompact .zkMainCard { min-height: 290px; }
+.zkCompact .zkFooterActions { margin-top: 14px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+  .heroGrid, .splitHead, .nftWrap, .zkHomeGrid { grid-template-columns: 1fr; }
+  .heroWallet { justify-self: start; }
+  .heroSection { min-height: 0; padding: 56px 0 96px; }
+  .heroSection::before { background: linear-gradient(180deg, rgba(5, 8, 18, 0.85) 0%, rgba(5, 8, 18, 0.5) 60%, transparent 100%); }
+  .showSlide { grid-template-columns: 1fr; grid-template-rows: 1fr auto; height: auto; }
+  .showVisual { min-height: 320px; }
+  .showText { border-left: 0; border-top: 1px solid rgba(255,255,255,0.06); }
+  .showIndex { display: none; }
+}
+@media (max-width: 760px) {
+  .showHead { flex-direction: column; align-items: flex-start; }
+  .showMeta { justify-items: start; }
+  .showSlide { width: 88vw; }
+  .showVisual { min-height: 280px; }
+  .vizIso { transform: scale(1); }
+  .vizCube .popCube { --s: 140px; }
+  .vizPhone { width: 180px; }
+  .nftStage { height: 360px; }
+  .nftRing { --r: 200px; }
+  .nftCard { width: 170px; height: 170px; left: -85px; top: -85px; }
+  .scrollCue { display: none; }
+}
+.zkCompact.panel { background: none; border: 0; box-shadow: none; padding: 0; }
+.collection { overflow-x: clip; }
+@media (max-width: 1080px) {
+  .showRail { align-items: flex-start; }
+  .showVisual { height: 340px; min-height: 0; }
+  .vizWallet { transform: scale(0.78); }
+}
+@media (max-width: 760px) {
+  .showVisual { height: 300px; }
+  .vizWallet { transform: scale(0.68); }
+  .vizIso { transform: scale(0.9); }
 }

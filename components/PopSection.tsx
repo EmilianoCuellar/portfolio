@@ -24,9 +24,9 @@ const inventoryCards = [
   }
 ];
 
-export default function PopSection() {
+export default function PopSection({ compact = false }: { compact?: boolean }) {
   return (
-    <section className="section popSection">
+    <section className="section popSection sectionAir">
       <div className="container splitGrid">
         <div className="panel panelPad" data-reveal>
           <div className="eyebrow">Proof of Product</div>
@@ -39,18 +39,19 @@ export default function PopSection() {
             validating transactions, the system validates the existence, movement,
             and status of real products across the supply chain.
           </p>
-          <p className="copy">
+          {!compact && <p className="copy">
             The goal is simple: reduce discrepancies, improve transparency, and
             create a product infrastructure that dispensaries can actually use in
             daily operations.
-          </p>
+          </p>}
+          {compact && <p className="copy muted">Scroll to walk a package through all five steps, or tap a step.</p>}
 
-          <div className="tags" style={{ marginTop: 18 }}>
+          {!compact && <div className="tags" style={{ marginTop: 18 }}>
             <span className="pill">Inventory tracking</span>
             <span className="pill">On-chain verification</span>
             <span className="pill">Dispensary operations</span>
             <span className="pill">Discrepancy reduction</span>
-          </div>
+          </div>}
         </div>
 
         <div className="panel panelPad popPanel">
@@ -66,7 +67,7 @@ export default function PopSection() {
         </div>
       </div>
 
-      <div className="container" style={{ marginTop: 18 }}>
+      {!compact && <div className="container" style={{ marginTop: 18 }}>
         <div className="panel panelPad" data-reveal>
           <div className="previewHead" style={{ marginBottom: 18 }}>
             <span className="previewLabel">Inventory state preview</span>
@@ -112,7 +113,7 @@ export default function PopSection() {
             ))}
           </div>
         </div>
-      </div>
+      </div>}
     </section>
   );
 }

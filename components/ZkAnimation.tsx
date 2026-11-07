@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 
 type Step = "idle" | "scanning" | "proving" | "verified";
 
-export default function ZkIdInteractive() {
+export default function ZkIdInteractive({ compact = false }: { compact?: boolean }) {
   const [step, setStep] = useState<Step>("idle");
   const [autoPlay, setAutoPlay] = useState(false);
 
@@ -46,7 +46,7 @@ export default function ZkIdInteractive() {
   };
 
   return (
-    <div className="zkApp panel">
+    <div className={`zkApp panel ${compact ? "zkCompact" : ""}`}>
       <div className="zkAppTop">
         <div>
           <div className="previewLabel">zk-ID app preview</div>
@@ -162,7 +162,7 @@ export default function ZkIdInteractive() {
             )}
           </div>
 
-          <div className="zkBottomInfo">
+          {!compact && <div className="zkBottomInfo">
             <div className={`zkMiniInfo ${step !== "idle" ? "active" : ""}`}>
               <strong>Private by default</strong>
               <span>No raw identity shown in the primary flow</span>
@@ -172,11 +172,11 @@ export default function ZkIdInteractive() {
               <strong>Real-world ready</strong>
               <span>Built for dispensary check-ins and regulated access</span>
             </div>
-          </div>
+          </div>}
         </div>
       </div>
 
-      <div className="zkFlowNotes">
+      {!compact && <div className="zkFlowNotes">
         <div className={`zkNote ${step === "idle" ? "active" : ""}`}>
           <strong>1. User action</strong>
           <span>User starts verification from a simple app screen.</span>
@@ -193,7 +193,7 @@ export default function ZkIdInteractive() {
           <strong>4. Access unlocked</strong>
           <span>The user can move forward with check-in or purchase.</span>
         </div>
-      </div>
+      </div>}
 
       <div className="zkFooterActions">
         <button className="zkGhostBtn" onClick={resetFlow}>

@@ -140,7 +140,7 @@ export default function HeroScene() {
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
-        root.position.x = camera.aspect > 1.2 ? 2.6 : 0;
+        root.position.x = camera.aspect > 1.2 ? 1.25 : 0;
         root.position.y = camera.aspect > 1.2 ? 0.2 : 1.2;
       };
       resize();

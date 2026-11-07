@@ -1,4 +1,4 @@
-export default function WalletVisual() {
+export default function WalletVisual({ compact = false }: { compact?: boolean }) {
   return (
     <div className="walletCard" data-tilt="7">
       <span className="tiltGlare" aria-hidden="true" />
@@ -39,7 +39,7 @@ export default function WalletVisual() {
         <div className="assetRow">
           <div>
             <strong>Ganja Gang</strong>
-            <span>NFTs · 8 shown</span>
+            <span>NFTs · product perks</span>
           </div>
           <div style={{ textAlign: "right" }}>
             <b>x 4</b><br />
@@ -47,7 +47,7 @@ export default function WalletVisual() {
           </div>
         </div>
 
-        <div className="assetRow">
+        {!compact && <div className="assetRow">
           <div>
             <strong>zk-ID</strong>
             <span>Age / eligibility proofs</span>
@@ -56,18 +56,8 @@ export default function WalletVisual() {
             <b className="assetAccent-cyan">Cached · 24h</b><br />
             <span>No PII stored on-chain</span>
           </div>
-        </div>
+        </div>}
 
-        <div className="assetRow" style={{ borderStyle: "dashed" }}>
-          <div>
-            <strong>Builder tools</strong>
-            <span>SDK + WalletConnect support</span>
-          </div>
-          <div style={{ textAlign: "right" }}>
-            <b>Coming soon</b><br />
-            <span>Partner-ready stack</span>
-          </div>
-        </div>
       </div>
     </div>
   );
