@@ -92,6 +92,7 @@ export default function NftCarousel() {
         role="group"
         aria-roledescription="carousel"
         aria-label="Ganja Gang collection. Drag or use arrow keys to rotate."
+        data-cursor="Drag"
         tabIndex={0}
         onKeyDown={onKey}
         onPointerDown={onDown}
