@@ -5,9 +5,9 @@ import { gsap, prefersReducedMotion } from "../../lib/gsap";
 
 /* Sample ID with a made-up person. */
 const FIELDS = [
-  ["Name", "Jordan Rivera"],
-  ["Date of birth", "04 / 12 / 1997"],
-  ["Address", "214 Maple Ave, Springfield"],
+  ["Name", "Emiliano Cuellar"],
+  ["Date of birth", "08 / 18 / 1993"],
+  ["Address", "420 Somewhere Ave, Planet Earth, USA"],
   ["License no.", "S12-345-6789"]
 ] as const;
 
